@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>املاک عرفان</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#293950;--gold:#d6ad55;--text:#eef3fa;--muted:#9aabc0;--green:#4cc38a;--red:#ed7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101b2c);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+header{padding:22px max(16px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line);background:#101827eF;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border:1px solid var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--gold);font-size:22px;font-weight:bold}
+h1{font-size:20px;margin:0}header small{color:var(--muted)}
+main{max-width:1120px;margin:22px auto;padding:0 16px}.notice{background:#1b2b40;border:1px solid #344963;border-radius:12px;padding:12px 14px;color:#c8d6e8;font-size:13px;line-height:1.9;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.stat b{display:block;color:var(--gold);font-size:25px;margin-top:8px}.stat span{color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;margin:16px 0}.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 15px;border-radius:10px;font:inherit;cursor:pointer;white-space:nowrap}.tab.active,.primary{background:var(--gold);color:#18202c;border-color:var(--gold);font-weight:bold}
+.panel{display:none}.panel.active{display:block}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;color:#c5d2e2}
+input,select,textarea{width:100%;background:#0d1726;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);font:inherit;min-width:0}textarea{min-height:75px;resize:vertical}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.list{display:grid;gap:9px;margin-top:14px}.item{background:#101a2a;border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.item strong{display:block;margin-bottom:6px}.item small{color:var(--muted);line-height:1.9}.item .actions{margin:0}
+.match{border-right:3px solid var(--green);padding:10px 12px;background:#10251f;border-radius:8px;margin:8px 0}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.danger{color:#ffaaaa}.secondary{background:transparent}.hidden{display:none!important}
+@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}form{grid-template-columns:1fr}.item{display:block}.item .actions{margin-top:10px}}
+
+/* Mobile-first layout */
+@media(max-width:700px){header{padding:12px 14px}main{margin:12px auto;padding:0 10px}.brand .logo{width:38px;height:38px}.stats{gap:7px}.stat{padding:11px 9px;border-radius:12px}.stat b{font-size:20px}nav{position:sticky;top:62px;z-index:4;background:#0b1220;padding:7px 0;margin:8px 0;gap:6px}.tab,button{padding:10px 12px;font-size:13px}.card{padding:12px}.toolbar{align-items:stretch}.toolbar>div{min-width:0}.toolbar>.primary{align-self:flex-start}form{grid-template-columns:1fr;gap:9px}input,select,textarea{font-size:16px;padding:12px}.item{padding:11px;display:block}.item .actions{display:flex;margin-top:10px}.item .actions button{flex:1}.notice{font-size:12px;padding:10px}.syncbar{position:sticky;top:0;z-index:8;padding:8px 10px;background:#101827;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}.syncbar button{padding:8px 10px}.authbox{margin:10px 0}.stats .stat:last-child{grid-column:auto}}
+.syncbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 14px;background:#101827;border-bottom:1px solid var(--line);font-size:13px}.syncstatus{color:var(--muted)}.authbox{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;margin:12px 0}.authbox form{margin-top:10px}.authbox input{direction:ltr;text-align:left}.sync-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">ع</div><div><h1>املاک عرفان</h1><small>مدیریت مشتریان و فایل‌های ملکی</small></div></div></header>
+<div class="syncbar"><span id="netStatus" class="syncstatus">● بررسی اتصال...</span><span id="syncStatus" class="syncstatus">همگام‌سازی تنظیم نشده</span><button onclick="manualSync()">همگام‌سازی</button></div>
+<main>
+<div class="notice">نسخه موبایل املاک عرفان؛ اطلاعات ابتدا روی همین گوشی ذخیره می‌شود. پس از ورود به حساب، هنگام اتصال اینترنت با فضای آنلاین همگام می‌شود.</div>
+<section class="authbox" id="authBox">
+<strong>اتصال به حساب املاک عرفان</strong>
+<div class="muted">با همان ایمیل و رمزی وارد شو که در Supabase ساختی.</div>
+<form id="authForm" onsubmit="signIn(event)">
+<div class="field"><label>ایمیل</label><input id="authEmail" type="email" autocomplete="username" required placeholder="ایمیل حساب"></div>
+<div class="field"><label>رمز عبور</label><input id="authPassword" type="password" autocomplete="current-password" required placeholder="رمز حساب"></div>
+</form>
+<div class="sync-actions"><button class="primary" onclick="signIn(event)">ورود و همگام‌سازی</button></div>
+<div id="authMessage" class="muted" style="margin-top:8px"></div>
+<div id="connectedBox" style="display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<span class="muted">✓ به حساب املاک عرفان متصل هستی</span>
+<button onclick="signOut()" class="secondary">خروج از حساب</button>
+</div>
+</section>
+<div class="stats">
+ <div class="stat"><span>کل مشتریان</span><b id="clientCount">۰</b></div>
+ <div class="stat"><span>کل فایل‌ها</span><b id="fileCount">۰</b></div>
+ <div class="stat"><span>تطبیق‌های پیدا شده</span><b id="matchCount">۰</b></div>
+</div>
+<nav>
+<button class="tab active" data-tab="clients">مشتریان</button><button class="tab" data-tab="properties">فایل‌های ملکی</button><button class="tab" data-tab="matches">تطبیق هوشمند</button><button class="tab" data-tab="backup">پشتیبان‌گیری</button>
+</nav>
+<section id="clients" class="panel active">
+ <div class="toolbar"><div><h2>بانک مشتریان</h2><div class="muted">نیاز خریدار، مستأجر یا مالک را ثبت کن.</div></div><button class="primary" onclick="newClient()">＋ مشتری جدید</button></div>
+ <div id="clientFormWrap" class="card hidden"><h2 id="clientFormTitle">ثبت مشتری</h2><form id="clientForm">
+  <input type="hidden" id="cId"><div class="field"><label>نام مشتری</label><input id="cName" required placeholder="نام و نام خانوادگی"></div>
+  <div class="field"><label>شماره تماس</label><input id="cPhone" inputmode="tel" placeholder="09..."></div>
+  <div class="field"><label>نوع درخواست</label><select id="cType"><option value="خرید">خرید</option><option value="اجاره">اجاره</option><option value="فروش">فروش</option><option value="رهن">رهن</option></select></div>
+  <div class="field"><label>محدوده موردنظر</label><input id="cArea" placeholder="مثلاً شهرک قائم"></div>
+  <div class="field"><label>حداقل متراژ (متر)</label><input id="cMin" type="number" min="0"></div>
+  <div class="field"><label>حداکثر متراژ (متر)</label><input id="cMax" type="number" min="0"></div>
+  <div class="field" id="saleBudgetMinWrap"><label>حداقل بودجه خرید (تومان)</label><input id="cBudgetMin" inputmode="numeric" placeholder="مثلاً ۲.۰۰۰.۰۰۰.۰۰۰"></div>
+  <div class="field" id="saleBudgetMaxWrap"><label>حداکثر بودجه خرید (تومان)</label><input id="cBudgetMax" inputmode="numeric" placeholder="مثلاً ۴.۰۰۰.۰۰۰.۰۰۰"></div>
+  <div class="field hidden" id="rentDepositWrap"><label>حداکثر مبلغ رهن (تومان)</label><input id="cRentDeposit" inputmode="numeric" placeholder="مثلاً ۵۰۰.۰۰۰.۰۰۰"></div>
+  <div class="field hidden" id="rentMonthlyWrap"><label>حداکثر اجاره ماهانه (تومان)</label><input id="cRentMonthly" inputmode="numeric" placeholder="مثلاً ۱۵.۰۰۰.۰۰۰"></div>
+  <div class="field"><label>تعداد خواب</label><select id="cBeds"><option value="">مهم نیست</option><option>۱</option><option>۲</option><option>۳</option><option>۴</option></select></div>
+  <div class="field"><label>تاریخ پیگیری</label><input id="cFollow" type="text" inputmode="numeric" maxlength="10" placeholder="۱۴۰۵/۰۹/۲۶"></div>
+  <div class="field full"><label>توضیحات</label><textarea id="cNotes"></textarea></div>
+ </form><div class="actions"><button class="primary" onclick="saveClient()">ذخیره مشتری</button><button class="secondary" onclick="closeClient()">انصراف</button></div></div>
+ <div class="toolbar"><input id="clientSearch" placeholder="جست‌وجو نام، شماره یا منطقه..." oninput="renderClients()"></div><div id="clientList" class="list"></div>
+</section>
+<section id="properties" class="panel">
+ <div class="toolbar"><div><h2>بانک فایل‌های ملکی</h2><div class="muted">فایل فروش و اجاره را با مشخصات کامل ثبت کن.</div></div><button class="primary" onclick="newProperty()">＋ فایل جدید</button></div>
+ <div id="propertyFormWrap" class="card hidden"><h2 id="propertyFormTitle">ثبت فایل</h2><form id="propertyForm">
+  <input type="hidden" id="pId"><div class="field"><label>عنوان یا کد فایل</label><input id="pTitle" required placeholder="مثلاً آپارتمان ۹۰ متری قائم"></div>
+  <div class="field"><label>نوع معامله</label><select id="pType"><option value="خرید">فروش</option><option value="اجاره">اجاره</option></select></div>
+  <div class="field"><label>محدوده</label><input id="pArea"></div><div class="field"><label>متراژ (متر)</label><input id="pAreaSize" type="number" min="0"></div>
+  <div class="field"><label>قیمت فروش (تومان)</label><input id="pPrice" inputmode="numeric" placeholder="مثلاً ۳.۵۰۰.۰۰۰.۰۰۰"></div><div class="field"><label>رهن (تومان)</label><input id="pDeposit" inputmode="numeric" placeholder="مثلاً ۵۰۰.۰۰۰.۰۰۰"></div>
+  <div class="field"><label>اجاره ماهانه (تومان)</label><input id="pRent" inputmode="numeric" placeholder="مثلاً ۱۵.۰۰۰.۰۰۰"></div><div class="field"><label>تعداد خواب</label><select id="pBeds"><option value="">نامشخص</option><option>۱</option><option>۲</option><option>۳</option><option>۴</option></select></div>
+  <div class="field"><label>نام مالک</label><input id="pOwner"></div><div class="field"><label>شماره مالک</label><input id="pPhone" inputmode="tel"></div>
+  <div class="field full"><label>توضیحات</label><textarea id="pNotes"></textarea></div>
+ </form><div class="actions"><button class="primary" onclick="saveProperty()">ذخیره فایل</button><button class="secondary" onclick="closeProperty()">انصراف</button></div></div>
+ <div class="toolbar"><input id="propertySearch" placeholder="جست‌وجو عنوان، منطقه یا کد..." oninput="renderProperties()"></div><div id="propertyList" class="list"></div>
+</section>
+<section id="matches" class="panel"><h2>تطبیق مشتری و فایل</h2><p class="muted">سیستم نوع معامله، محدوده، متراژ، بودجه و تعداد خواب را مقایسه می‌کند. تطبیق‌ها پیشنهادی‌اند و بهتر است جزئیات را با مشتری بررسی کنی.</p><div id="matchList" class="list"></div></section>
+<section id="backup" class="panel"><h2>پشتیبان‌گیری و انتقال اطلاعات</h2><div class="card"><p>برای جلوگیری از ازدست‌رفتن اطلاعات، مرتباً فایل پشتیبان بگیر و آن را در جای امن نگه دار.</p><div class="actions"><button class="primary" onclick="exportData()">دریافت فایل پشتیبان</button><label class="tab">بازیابی از فایل<input id="restoreFile" type="file" accept="application/json" class="hidden" onchange="importData(event)"></label></div><p class="muted">بازیابی، اطلاعات فعلی این مرورگر را با اطلاعات فایل پشتیبان جایگزین می‌کند.</p></div></section>
+</main>
+<script>
+const KEY='erfan_realestate_v1';
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{clients:[],properties:[]}}catch(e){return{clients:[],properties:[]}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+const META_KEY='erfan_realestate_sync_meta_v1';
+function getMeta(){try{return JSON.parse(localStorage.getItem(META_KEY))||{}}catch(e){return {}}}
+function putMeta(m){localStorage.setItem(META_KEY,JSON.stringify(m))}
+function touchRecord(type,rid,deleted=false){let m=getMeta();m[type+':'+rid]={updatedAt:new Date().toISOString(),deleted};putMeta(m)}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function val(x){return document.getElementById(x).value.trim()}
+function digits(x){return String(x??'').replace(/[^0-9۰-۹٠-٩]/g,'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))}
+function num(x){return Number(digits(val(x)))||0}
+function money(n){let s=String(Math.round(Number(n)||0)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)])}
+
+function fa(n){return money(n)}
+function toEnglishDigits(s){return String(s??'').replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))}
+function gregorianToJalali(gy,gm,gd){
+ const gdm=[0,31,((gy%4===0&&gy%100!==0)||gy%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
+ let gy2=gm>2?gy+1:gy;
+ let days=355666+365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd;
+ for(let i=0;i<gm;i++) days+=gdm[i];
+ let jy=-1595+33*Math.floor(days/12053); days%=12053;
+ jy+=4*Math.floor(days/1461); days%=1461;
+ if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365;}
+ let jm,jd;
+ if(days<186){jm=1+Math.floor(days/31);jd=1+days%31;}
+ else{jm=7+Math.floor((days-186)/30);jd=1+(days-186)%30;}
+ return [jy,jm,jd];
+}
+function jalaliToday(){
+ const d=new Date();const j=gregorianToJalali(d.getFullYear(),d.getMonth()+1,d.getDate());
+ return [j[0],String(j[1]).padStart(2,'0'),String(j[2]).padStart(2,'0')].join('/');
+}
+function normalizeJalaliDate(value){
+ const raw=toEnglishDigits(value).replace(/[^0-9]/g,'').slice(0,8);
+ let out=raw.slice(0,4);
+ if(raw.length>4)out+='/'+raw.slice(4,6);
+ if(raw.length>6)out+='/'+raw.slice(6,8);
+ return out.replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+}
+function displayJalaliDate(value){
+ if(!value)return '';
+ const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+ if(!m)return value;
+ const j=gregorianToJalali(+m[1],+m[2],+m[3]);
+ return [j[0],String(j[1]).padStart(2,'0'),String(j[2]).padStart(2,'0')].join('/').replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+}
+function formatMoneyInput(el){let d=digits(el.value);el.value=d?money(d):''}
+function updateClientBudgetFields(){let rent=['اجاره','رهن'].includes(val('cType'));document.getElementById('saleBudgetMinWrap').classList.toggle('hidden',rent);document.getElementById('saleBudgetMaxWrap').classList.toggle('hidden',rent);document.getElementById('rentDepositWrap').classList.toggle('hidden',!rent);document.getElementById('rentMonthlyWrap').classList.toggle('hidden',!rent)}
+document.querySelectorAll('.tab[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='matches')renderMatches()}));
+function newClient(){document.getElementById('clientForm').reset();valSet('cId','');valSet('cFollow',jalaliToday());document.getElementById('clientFormTitle').textContent='ثبت مشتری';document.getElementById('clientFormWrap').classList.remove('hidden');updateClientBudgetFields()}
+function closeClient(){document.getElementById('clientFormWrap').classList.add('hidden')}
+function valSet(id,v){document.getElementById(id).value=v??''}
+function saveClient(){if(!val('cName'))return alert('نام مشتری را وارد کن.');let rent=['اجاره','رهن'].includes(val('cType'));let obj={id:val('cId')||id(),name:val('cName'),phone:val('cPhone'),type:val('cType'),area:val('cArea'),min:num('cMin'),max:num('cMax'),budgetMin:rent?0:num('cBudgetMin'),budgetMax:rent?0:num('cBudgetMax'),rentDepositMax:rent?num('cRentDeposit'):0,rentMonthlyMax:rent?num('cRentMonthly'):0,beds:val('cBeds'),follow:val('cFollow'),notes:val('cNotes')};let i=db.clients.findIndex(x=>x.id===obj.id);if(i<0)db.clients.push(obj);else db.clients[i]=obj;touchRecord('client',obj.id,false);persist();closeClient()}
+function editClient(cid){let c=db.clients.find(x=>x.id===cid);if(!c)return;newClient();[['cId','id'],['cName','name'],['cPhone','phone'],['cType','type'],['cArea','area'],['cMin','min'],['cMax','max'],['cBudgetMin','budgetMin'],['cBudgetMax','budgetMax'],['cRentDeposit','rentDepositMax'],['cRentMonthly','rentMonthlyMax'],['cBeds','beds'],['cFollow','follow'],['cNotes','notes']].forEach(([a,b])=>valSet(a,b==='follow'?displayJalaliDate(c[b]):c[b]));document.getElementById('clientFormTitle').textContent='ویرایش مشتری';updateClientBudgetFields()}
+function delClient(cid){if(confirm('این مشتری حذف شود؟')){touchRecord('client',cid,true);db.clients=db.clients.filter(x=>x.id!==cid);persist()}}
+function newProperty(){document.getElementById('propertyForm').reset();valSet('pId','');document.getElementById('propertyFormTitle').textContent='ثبت فایل';document.getElementById('propertyFormWrap').classList.remove('hidden')}
+function closeProperty(){document.getElementById('propertyFormWrap').classList.add('hidden')}
+function saveProperty(){if(!val('pTitle'))return alert('عنوان فایل را وارد کن.');let obj={id:val('pId')||id(),title:val('pTitle'),type:val('pType'),area:val('pArea'),size:num('pAreaSize'),price:num('pPrice'),deposit:num('pDeposit'),rent:num('pRent'),beds:val('pBeds'),owner:val('pOwner'),phone:val('pPhone'),notes:val('pNotes')};let i=db.properties.findIndex(x=>x.id===obj.id);if(i<0)db.properties.push(obj);else db.properties[i]=obj;touchRecord('property',obj.id,false);persist();closeProperty()}
+function editProperty(pid){let p=db.properties.find(x=>x.id===pid);if(!p)return;newProperty();[['pId','id'],['pTitle','title'],['pType','type'],['pArea','area'],['pAreaSize','size'],['pPrice','price'],['pDeposit','deposit'],['pRent','rent'],['pBeds','beds'],['pOwner','owner'],['pPhone','phone'],['pNotes','notes']].forEach(([a,b])=>valSet(a,p[b]));document.getElementById('propertyFormTitle').textContent='ویرایش فایل'}
+function delProperty(pid){if(confirm('این فایل حذف شود؟')){touchRecord('property',pid,true);db.properties=db.properties.filter(x=>x.id!==pid);persist()}}
+function renderClients(){let q=(val('clientSearch')||'').toLowerCase();let a=db.clients.filter(c=>[c.name,c.phone,c.area,c.type].join(' ').toLowerCase().includes(q));document.getElementById('clientList').innerHTML=a.length?a.map(c=>`<div class="item"><div><strong>${esc(c.name)} — ${esc(c.type)}</strong><small>☎ ${esc(c.phone||'—')} | محدوده: ${esc(c.area||'—')}<br>متراژ: ${c.min||'—'} تا ${c.max||'—'} | بودجه سقف: ${c.budgetMax?fa(c.budgetMax)+' تومان':'—'} | خواب: ${esc(c.beds||'مهم نیست')}<br>پیگیری: ${esc(displayJalaliDate(c.follow)||'ثبت نشده')}</small></div><div class="actions"><button onclick="editClient('${c.id}')">ویرایش</button><button class="secondary danger" onclick="delClient('${c.id}')">حذف</button></div></div>`).join(''):'<div class="empty">هنوز مشتری ثبت نشده است.</div>'}
+function renderProperties(){let q=(val('propertySearch')||'').toLowerCase();let a=db.properties.filter(p=>[p.title,p.area,p.type,p.phone].join(' ').toLowerCase().includes(q));document.getElementById('propertyList').innerHTML=a.length?a.map(p=>`<div class="item"><div><strong>${esc(p.title)} — ${esc(p.type==='خرید'?'فروش':'اجاره')}</strong><small>منطقه: ${esc(p.area||'—')} | متراژ: ${p.size||'—'} متر | خواب: ${esc(p.beds||'—')}<br>قیمت: ${p.price?fa(p.price)+' تومان':'—'} | رهن: ${p.deposit?fa(p.deposit)+' تومان':'—'} | اجاره: ${p.rent?fa(p.rent)+' تومان':'—'}<br>مالک: ${esc(p.owner||'—')} | ${esc(p.phone||'—')}</small></div><div class="actions"><button onclick="editProperty('${p.id}')">ویرایش</button><button class="secondary danger" onclick="delProperty('${p.id}')">حذف</button></div></div>`).join(''):'<div class="empty">هنوز فایلی ثبت نشده است.</div>'}
+function score(c,p){if((c.type==='خرید'&&p.type!=='خرید')||(c.type!=='خرید'&&c.type!=='فروش'&&p.type!=='اجاره'))return 0;let s=2;if(c.area&&p.area){if(c.area===p.area)s+=3;else if(c.area.includes(p.area)||p.area.includes(c.area))s+=1;else return 0}if(c.min&&p.size&&p.size<c.min)return 0;if(c.max&&p.size&&p.size>c.max)return 0;if(c.beds&&p.beds&&c.beds!==p.beds)return 0;let amount=p.type==='خرید'?p.price:p.deposit;if(p.type==='خرید'){if(c.budgetMax&&amount&&amount>c.budgetMax)return 0;if(c.budgetMin&&amount&&amount<c.budgetMin)return 0;}else{if(c.rentDepositMax&&p.deposit&&p.deposit>c.rentDepositMax)return 0;if(c.rentMonthlyMax&&p.rent&&p.rent>c.rentMonthlyMax)return 0;}s+=2;if(c.beds&&p.beds)s+=1;if(c.min||c.max)s+=1;return s}
+function renderMatches(){let out=[];db.clients.forEach(c=>db.properties.forEach(p=>{let s=score(c,p);if(s>=4)out.push({c,p,s})}));out.sort((a,b)=>b.s-a.s);document.getElementById('matchList').innerHTML=out.length?out.map(x=>`<div class="card"><strong>${esc(x.c.name)} ← ${esc(x.p.title)}</strong><div class="match"><b>تطبیق پیشنهادی: ${Math.min(100,Math.round(x.s/9*100))}٪</b><br><small>مشتری: ${esc(x.c.phone||'بدون شماره')} | فایل: ${esc(x.p.area||'بدون منطقه')}، ${x.p.size||'؟'} متر</small></div></div>`).join(''):'<div class="empty">فعلاً تطبیقی پیدا نشد. با ثبت مشتری و فایل بیشتر، نتایج اینجا نمایش داده می‌شوند.</div>'}
+function renderAll(){renderClients();renderProperties();document.getElementById('clientCount').textContent=fa(db.clients.length);document.getElementById('fileCount').textContent=fa(db.properties.length);let n=0;db.clients.forEach(c=>db.properties.forEach(p=>{if(score(c,p)>=4)n++}));document.getElementById('matchCount').textContent=fa(n);if(document.getElementById('matches').classList.contains('active'))renderMatches()}
+function exportData(){let blob=new Blob([JSON.stringify({...db,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='erfan-realestate-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.clients)||!Array.isArray(x.properties))throw 0;if(confirm('اطلاعات فعلی جایگزین شود؟')){db={clients:x.clients,properties:x.properties};persist();alert('بازیابی انجام شد.')}}catch(_){alert('فایل پشتیبان معتبر نیست.')}e.target.value=''};r.readAsText(f)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('#cBudgetMin,#cBudgetMax,#cRentDeposit,#cRentMonthly,#pPrice,#pDeposit,#pRent').forEach(el=>{el.addEventListener('input',()=>formatMoneyInput(el));el.addEventListener('blur',()=>formatMoneyInput(el))});
+document.getElementById('cType').addEventListener('change',updateClientBudgetFields);
+document.getElementById('cFollow').addEventListener('input',e=>{e.target.value=normalizeJalaliDate(e.target.value)});
+
+const SUPABASE_URL='https://exyztccutxrjzjuplbyb.supabase.co';
+const SUPABASE_KEY='sb_publishable_Zm9UDKVq0LmWSjB_x4eIXA_f4dLix-m';
+let supa=null, syncBusy=false;
+function setSyncStatus(t){const e=document.getElementById('syncStatus');if(e)e.textContent=t}
+function setAuthMessage(t){const e=document.getElementById('authMessage');if(e)e.textContent=t}
+function updateNet(){document.getElementById('netStatus').textContent=navigator.onLine?'● آنلاین':'● آفلاین';}
+function setAuthView(connected){
+const box=document.getElementById('authBox');
+const form=document.getElementById('authForm');
+const actions=box?box.querySelector('.sync-actions'):null;
+const connectedBox=document.getElementById('connectedBox');
+const intro=box?box.querySelectorAll(':scope > strong, :scope > .muted'):null;
+if(form)form.style.display=connected?'none':'grid';
+if(actions)actions.style.display=connected?'none':'flex';
+if(connectedBox)connectedBox.style.display=connected?'flex':'none';
+if(intro){intro.forEach((el,i)=>{if(i<2)el.style.display=connected?'none':'';});}
+}
+function initSupabase(){if(!window.supabase){setSyncStatus('کتابخانه اتصال بارگذاری نشد؛ برای همگام‌سازی اینترنت را بررسی کن');return}supa=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});supa.auth.getSession().then(({data})=>{if(data.session){document.getElementById('authEmail').value=data.session.user.email||'';setAuthView(true);setAuthMessage('');manualSync()}else{setAuthView(false);setSyncStatus('برای همگام‌سازی وارد حساب شو')}}).catch(()=>setSyncStatus('اتصال آماده نیست'));}
+async function signIn(ev){if(ev)ev.preventDefault();if(!supa)return setAuthMessage('اتصال هنوز آماده نشده؛ اینترنت را بررسی کن.');const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;if(!email||!password)return setAuthMessage('ایمیل و رمز را وارد کن.');setAuthMessage('در حال ورود...');const {data,error}=await supa.auth.signInWithPassword({email,password});if(error){setAuthMessage('ورود ناموفق: '+error.message);return}setAuthView(true);setAuthMessage('');await manualSync();}
+async function signOut(){if(!supa)return;const {error}=await supa.auth.signOut();setAuthView(false);setAuthMessage(error?'خطا در خروج: '+error.message:'از حساب خارج شدی.');setSyncStatus('همگام‌سازی متوقف است')}
+function dateMs(v){const n=Date.parse(v||'');return Number.isFinite(n)?n:0}
+async function manualSync(){if(syncBusy)return;if(!navigator.onLine){setSyncStatus('آفلاین؛ تغییرات روی گوشی می‌ماند');return}if(!supa){setSyncStatus('اتصال آماده نیست');return}syncBusy=true;setSyncStatus('در حال همگام‌سازی...');try{const {data:{session},error:se}=await supa.auth.getSession();if(se||!session){setSyncStatus('برای همگام‌سازی وارد حساب شو');syncBusy=false;return}const uid=session.user.id;let meta=getMeta();
+// Seed timestamps for pre-existing local records without altering their content.
+for(const [type,arr] of [['client',db.clients],['property',db.properties]])for(const r of arr){const k=type+':'+r.id;if(!meta[k])meta[k]={updatedAt:new Date().toISOString(),deleted:false}}
+putMeta(meta);
+const {data:remote,error}=await supa.from('crm_records').select('record_type,record_id,data,updated_at,deleted_at').eq('user_id',uid);if(error)throw error;
+const remoteMap=new Map((remote||[]).map(r=>[r.record_type+':'+r.record_id,r]));
+for(const type of ['client','property']){const arr=type==='client'?db.clients:db.properties;const localMap=new Map(arr.map(r=>[r.id,r]));const keys=new Set([...localMap.keys(),...(remote||[]).filter(r=>r.record_type===type).map(r=>r.record_id),...Object.keys(meta).filter(k=>k.startsWith(type+':')).map(k=>k.slice(type.length+1))]);
+for(const rid of keys){const key=type+':'+rid;let m=meta[key];let l=localMap.get(rid);let r=remoteMap.get(key);
+if(!m && l){m=meta[key]={updatedAt:new Date().toISOString(),deleted:false}}
+if(!m && r){m=meta[key]={updatedAt:r.updated_at,deleted:!!r.deleted_at}}
+if(!m)continue;
+const lm=dateMs(m.updatedAt), rm=r?dateMs(r.updated_at):0;
+if(l && (!r || lm>=rm)){const payload={user_id:uid,record_type:type,record_id:rid,data:l,updated_at:m.updatedAt,deleted_at:null};const {error:e}=await supa.from('crm_records').upsert(payload,{onConflict:'user_id,record_type,record_id'});if(e)throw e;}
+else if(m.deleted && (!r || lm>=rm)){const payload={user_id:uid,record_type:type,record_id:rid,data:r?.data||{},updated_at:m.updatedAt,deleted_at:m.updatedAt};const {error:e}=await supa.from('crm_records').upsert(payload,{onConflict:'user_id,record_type,record_id'});if(e)throw e;}
+else if(r && (!l || rm>lm)){m.updatedAt=r.updated_at;m.deleted=!!r.deleted_at;if(m.deleted){if(type==='client')db.clients=db.clients.filter(x=>x.id!==rid);else db.properties=db.properties.filter(x=>x.id!==rid)}else{const idx=arr.findIndex(x=>x.id===rid);if(idx<0)arr.push(r.data);else arr[idx]=r.data;}}
+}}
+putMeta(meta);persist();setSyncStatus('همگام‌سازی کامل ✓');}catch(e){setSyncStatus('همگام‌سازی ناموفق؛ اطلاعات محلی محفوظ است');setAuthMessage('خطا: '+(e.message||'اتصال برقرار نشد'));}finally{syncBusy=false}}
+window.addEventListener('online',()=>{updateNet();manualSync()});window.addEventListener('offline',updateNet);updateNet();
+
+renderAll();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>initSupabase();</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
